@@ -1,4 +1,4 @@
-(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["output/1jsg_tests_snapshot_workers_nested-from-async-partial-prod_input_11cs56kbb9vm5._.js",(()=>{"use strict";return["[project]/turbopack/crates/turbopack-tests/tests/snapshot/workers/nested-from-async-partial-prod/input/shared.js [test] (ecmascript)",((__turbopack_context__) => {
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["output/1jsg_tests_snapshot_workers_nested-from-async-partial-prod_input_1tm9q9q3jqhnn._.js",(()=>{"use strict";return["[project]/turbopack/crates/turbopack-tests/tests/snapshot/workers/nested-from-async-partial-prod/input/shared.js [test] (ecmascript)",((__turbopack_context__) => {
 
 
 __turbopack_context__.s([
@@ -28,7 +28,7 @@ const w2only = 'w2only';
 
 __turbopack_context__.v((parentImport) => {
     return Promise.all([
-  "output/1jsg_tests_snapshot_workers_nested-from-async-partial-prod_input_0jug4vkgxzvb6._.js",
+  "output/1jsg_tests_snapshot_workers_nested-from-async-partial-prod_input_1976v644dgl1w._.js",
   "output/[turbopack-ecmascript]_worker_browser_createWorker_ts_1c_cgl18hvuwy._.js"
 ].map((chunk) => __turbopack_context__.l(chunk))).then(() => {
         return parentImport("[project]/turbopack/crates/turbopack-tests/tests/snapshot/workers/nested-from-async-partial-prod/input/a.js [test] (ecmascript)");
@@ -36,4 +36,4 @@ __turbopack_context__.v((parentImport) => {
 });
 })]);
 
-//# sourceMappingURL=1jsg_tests_snapshot_workers_nested-from-async-partial-prod_input_11cs56kbb9vm5._.js.map
+//# sourceMappingURL=1jsg_tests_snapshot_workers_nested-from-async-partial-prod_input_1tm9q9q3jqhnn._.js.map

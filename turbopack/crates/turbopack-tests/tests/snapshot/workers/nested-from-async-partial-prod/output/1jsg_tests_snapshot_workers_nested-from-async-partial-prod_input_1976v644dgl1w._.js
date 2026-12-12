@@ -1,4 +1,4 @@
-(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["output/1jsg_tests_snapshot_workers_nested-from-async-partial-prod_input_0jug4vkgxzvb6._.js","[project]/turbopack/crates/turbopack-tests/tests/snapshot/workers/nested-from-async-partial-prod/input/a.js [test] (ecmascript)",((__turbopack_context__) => {
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["output/1jsg_tests_snapshot_workers_nested-from-async-partial-prod_input_1976v644dgl1w._.js","[project]/turbopack/crates/turbopack-tests/tests/snapshot/workers/nested-from-async-partial-prod/input/a.js [test] (ecmascript)",((__turbopack_context__) => {
 "use strict";
 
 __turbopack_context__.s([]);
@@ -11,4 +11,4 @@ __turbopack_context__.r("[project]/turbopack/crates/turbopack-tests/tests/snapsh
 __turbopack_context__.v((createWorker, WorkerConstructor, workerOptions) => createWorker("output/1bw2_tests_snapshot_workers_nested-from-async-partial-prod_output_0uy0mninb8pht._.js", ["output/1jsg_tests_snapshot_workers_nested-from-async-partial-prod_input_n_1mr3m3flzhlj5.js","output/1ece_tests_snapshot_workers_nested-from-async-partial-prod_input_n_046vqagotrpzq.js"])(WorkerConstructor, workerOptions));
 })]);
 
-//# sourceMappingURL=1jsg_tests_snapshot_workers_nested-from-async-partial-prod_input_0jug4vkgxzvb6._.js.map
+//# sourceMappingURL=1jsg_tests_snapshot_workers_nested-from-async-partial-prod_input_1976v644dgl1w._.js.map

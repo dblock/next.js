@@ -1,6 +1,6 @@
 (globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push([
-    "output/17f0_snapshot_workers_shared-cycle-via-worker_input_shared-worker_17v2trygz5zq4.js",
-    {"otherChunks":["output/1jsg_tests_snapshot_workers_shared-cycle-via-worker_input_worker_0-gvz_e9fyq94.js","output/[root-of-the-server]__16jpbriso05_n._.js"],"runtimeModuleIds":["[project]/turbopack/crates/turbopack-tests/tests/snapshot/workers/shared-cycle-via-worker/input/shared-worker.js [test] (ecmascript)"]}
+    "output/1ece_tests_snapshot_workers_nested-from-async-partial-prod_input_w1_0_9bkx7eyf-0u.js",
+    {"otherChunks":["output/1jsg_tests_snapshot_workers_nested-from-async-partial-prod_input_0qzitqbmwmxcm._.js"],"runtimeModuleIds":["[project]/turbopack/crates/turbopack-tests/tests/snapshot/workers/nested-from-async-partial-prod/input/w1.js [test] (ecmascript)"]}
 ]);
 (() => {
 var chunksToRegister = globalThis["TURBOPACK"];
@@ -2723,4 +2723,4 @@ chunkListsToRegister.forEach(registerChunkList);
 })();
 
 
-//# sourceMappingURL=0p5q_snapshot_workers_shared-cycle-via-worker_input_shared-worker_17v2trygz5zq4.js.map
+//# sourceMappingURL=1jsg_tests_snapshot_workers_nested-from-async-partial-prod_input_w1_0_9bkx7eyf-0u.js.map
