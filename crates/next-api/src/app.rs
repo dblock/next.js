@@ -4064,9 +4064,7 @@ impl AppEndpoint {
                                     )
                                     .await?;
                                 match &*merged {
-                                    Some(group) => {
-                                        Some(ChunkGroupKey::clone(&*group.id.key().await?))
-                                    }
+                                    Some(group) => Some(ChunkGroupKey::clone(&*group.key().await?)),
                                     None => None,
                                 }
                             };
