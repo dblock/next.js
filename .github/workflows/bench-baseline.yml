@@ -1,0 +1,35 @@
+name: Bench Baseline
+
+# Fork-only benchmark. Runs the unit test family (`node run-tests.js --type
+# unit`) split into 3 fixed groups with run-tests.js's own `--group`, using
+# upstream's build_reusable.yml. Each job installs, builds and tests, as the
+# upstream `test unit` job does. Differences from upstream: public runner
+# (`ubuntu-latest`) instead of the vercel-only labels, the published
+# @next/swc binary instead of a Rust build, and no `build-next` gate job
+# (it only warms the Turborepo remote cache, which a fork does not have).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-unit:
+    name: test unit ${{ matrix.group }}
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [1/3, 2/3, 3/3]
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/build_reusable.yml
+    with:
+      needsPlaywright: 'no'
+      skipNativeBuild: 'yes'
+      skipNativeInstall: 'no'
+      runs_on_labels: '["ubuntu-latest"]'
+      afterBuild: exec node run-tests.js --type unit -g ${{ matrix.group }}
+      stepName: test-unit-${{ matrix.group }}
+    secrets: inherit

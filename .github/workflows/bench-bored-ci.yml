@@ -1,0 +1,65 @@
+name: Bench Bored CI
+
+# Fork-only benchmark. The same unit test family as bench-baseline.yml, with
+# the files queued by bored-ci and taken by 3 workers. Each worker installs
+# and builds like a baseline job, then runs batches with the repo's own
+# `node run-tests.js --type unit <files>`.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  # Same environment as build_reusable.yml gives its test steps.
+  TEST_CONCURRENCY: 8
+  TURBO_TASKS_AVAILABLE_PARALLELISM: 4
+  RUST_BACKTRACE: 0
+  NEXT_TELEMETRY_DISABLED: 1
+  NEXT_SKIP_NATIVE_POSTINSTALL: 0
+  NEXT_JUNIT_TEST_REPORT: 'true'
+  NEXT_TEST_JOB: 1
+  NEXT_TEST_PASSED_FILE: .next-test-passed.txt
+  NEXT_TEST_PREFER_OFFLINE: 1
+  NEXT_CI_RUNNER: '["ubuntu-latest"]'
+  NEXT_TURBOPACK_IO_CONCURRENCY: 64
+  BASELINE_BROWSER_MAPPING_IGNORE_OLD_DATA: 1
+
+jobs:
+  coordinator:
+    name: coordinator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 25
+          persist-credentials: false
+      # The files `run-tests.js --type unit` selects (testFilters.unit).
+      - uses: dblock/bored-ci/coordinator@v0
+        with:
+          workers: 3
+          list: >-
+            git ls-files '*.test.js' '*.test.ts' '*.test.tsx' |
+            grep -E '^(test/unit|packages/.*/src|packages/next-codemod)' | sort
+
+  worker:
+    name: worker ${{ matrix.entry.worker }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        entry:
+          - { worker: 1 }
+          - { worker: 2 }
+          - { worker: 3 }
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 25
+          persist-credentials: false
+      - uses: ./.github/actions/bench-setup
+      - uses: dblock/bored-ci/worker@v0
+        with:
+          run: node run-tests.js --type unit
