@@ -8,8 +8,12 @@ name: Bench Baseline
 # @next/swc binary instead of a Rust build, and no `build-next` gate job
 # (it only warms the Turborepo remote cache, which a fork does not have).
 
+# A fork cannot dispatch a workflow that is not on its default branch, so a push
+# to the topic branch with `[bench-baseline]` in the commit message starts it.
 on:
   workflow_dispatch:
+  push:
+    branches: ['dblock/bored-ci-bench']
 
 permissions:
   contents: read
@@ -17,6 +21,7 @@ permissions:
 jobs:
   test-unit:
     name: test unit ${{ matrix.group }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[bench-baseline]') }}
     strategy:
       fail-fast: false
       matrix:
